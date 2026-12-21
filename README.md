@@ -1,10 +1,10 @@
+![FullUtilities 3.0.0 — Сведения о ПК](screenshots/pc-info.png)
+
 # FullUtilities 3.0.0
 
 Бесплатная утилита для диагностики и обслуживания Windows 10 и 11 x64. Интерфейс на русском и английском языках, доступны тёмная и светлая темы.
 
 **[Скачать установщик EXE или архив ZIP](https://github.com/semka007129-usex/FullUtilities/releases/latest)** · [Лицензия](LICENSE.txt)
-
-![FullUtilities 3.0.0 — Ремонт ПК и боковая панель](screenshots/repair.png)
 
 ## Возможности
 
@@ -24,7 +24,7 @@
 
 ## Скриншоты
 
-Данные оборудования на скриншотах диагностики демонстрационные.
+Данные на скриншотах демонстрационные.
 
 | Графики процессора | Карта чтения диска |
 | --- | --- |
@@ -33,6 +33,8 @@
 | ![Модули памяти](screenshots/diagnostics-memory.png) | ![Тест монитора](screenshots/diagnostics-monitor.png) |
 | **Антивирус** | **Светлая тема на английском** |
 | ![Антивирус](screenshots/antivirus.png) | ![Светлая тема](screenshots/light-en.png) |
+
+![Ремонт ПК](screenshots/repair.png)
 
 ## Установка и обновление
 
