@@ -1,4 +1,4 @@
-![FullUtilities 3.0.0 — Сведения о ПК](screenshots/pc-info.png)
+![FullUtilities 3.0.0 — Сведения о ПК](screenshots/pc-info-full-3.0.0.png)
 
 # FullUtilities 3.0.0
 
