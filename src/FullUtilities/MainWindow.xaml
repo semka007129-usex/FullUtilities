@@ -1,0 +1,142 @@
+<Window x:Class="FullUtilities.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:c="clr-namespace:FullUtilities.UI.Controls"
+        Title="FullUtilities" Width="1180" Height="740" MinWidth="820" MinHeight="520"
+        Background="{StaticResource B.Window}" Icon="Assets/app.ico"
+        WindowStartupLocation="CenterScreen" ResizeMode="CanResize"
+        UseLayoutRounding="True" FontFamily="{StaticResource F.Text}" FontSize="14.5"
+        Foreground="{StaticResource B.Text}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="38" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="26" />
+        </Grid.RowDefinitions>
+
+        <!-- ===== Верхняя панель меню ===== -->
+        <Border Grid.Row="0" Background="{StaticResource B.TopBar}" BorderBrush="{StaticResource B.TopBarBorder}" BorderThickness="0,0,0,1">
+            <DockPanel Margin="6,0,14,0" LastChildFill="False">
+                <Button x:Name="FileMenuButton" Style="{StaticResource TopBarButton}" Content="_Файл" Click="TopMenu_Click">
+                    <Button.ContextMenu>
+                        <ContextMenu Style="{StaticResource TopBarContextMenu}">
+                            <MenuItem Header="Расположение программы" Click="ShowAppFolder_Click">
+                                <MenuItem.Icon><TextBlock Style="{StaticResource MenuGlyph}" Text="&#xE838;" /></MenuItem.Icon>
+                            </MenuItem>
+                            <MenuItem Header="Создать ярлык на рабочем столе" Click="CreateShortcut_Click">
+                                <MenuItem.Icon><TextBlock Style="{StaticResource MenuGlyph}" Text="&#xE71B;" /></MenuItem.Icon>
+                            </MenuItem>
+                            <Separator />
+                            <MenuItem Header="Удалить FullUtilities…" Click="UninstallSelf_Click">
+                                <MenuItem.Icon><TextBlock Style="{StaticResource MenuGlyph}" Text="&#xE74D;" /></MenuItem.Icon>
+                            </MenuItem>
+                            <Separator />
+                            <MenuItem Header="Выход" InputGestureText="Alt+F4" Click="Exit_Click">
+                                <MenuItem.Icon><TextBlock Style="{StaticResource MenuGlyph}" Text="&#xE7E8;" /></MenuItem.Icon>
+                            </MenuItem>
+                        </ContextMenu>
+                    </Button.ContextMenu>
+                </Button>
+                <Button x:Name="ManageMenuButton" Style="{StaticResource TopBarButton}" Content="_Управление" Click="TopMenu_Click">
+                    <Button.ContextMenu>
+                        <ContextMenu Style="{StaticResource TopBarContextMenu}">
+                            <MenuItem Header="Обновить" InputGestureText="F5" Click="Refresh_Click">
+                                <MenuItem.Icon><TextBlock Style="{StaticResource MenuGlyph}" Text="&#xE72C;" /></MenuItem.Icon>
+                            </MenuItem>
+                            <Separator />
+                            <MenuItem Header="Скрыть / показать панель разделов" InputGestureText="Ctrl+B" Click="ToggleSidebar_Click">
+                                <MenuItem.Icon><TextBlock Style="{StaticResource MenuGlyph}" Text="&#xE700;" /></MenuItem.Icon>
+                            </MenuItem>
+                            <MenuItem Header="Полноэкранный режим" InputGestureText="F11" Click="FullScreen_Click">
+                                <MenuItem.Icon><TextBlock Style="{StaticResource MenuGlyph}" Text="&#xE740;" /></MenuItem.Icon>
+                            </MenuItem>
+                            <Separator />
+                            <MenuItem Header="Сменить тему" Click="Theme_Click">
+                                <MenuItem.Icon><TextBlock Style="{StaticResource MenuGlyph}" Text="&#xE790;" /></MenuItem.Icon>
+                            </MenuItem>
+                            <MenuItem Header="Сменить язык" Click="Language_Click">
+                                <MenuItem.Icon><TextBlock Style="{StaticResource MenuGlyph}" Text="&#xE774;" /></MenuItem.Icon>
+                            </MenuItem>
+                            <MenuItem Header="Логи" Click="Logs_Click">
+                                <MenuItem.Icon><TextBlock Style="{StaticResource MenuGlyph}" Text="&#xE81C;" /></MenuItem.Icon>
+                            </MenuItem>
+                        </ContextMenu>
+                    </Button.ContextMenu>
+                </Button>
+                <Button x:Name="HelpMenuButton" Style="{StaticResource TopBarButton}" Content="Помощь" Click="TopMenu_Click">
+                    <Button.ContextMenu>
+                        <ContextMenu Style="{StaticResource TopBarContextMenu}">
+                            <MenuItem Header="О программе" Click="AboutProgram_Click">
+                                <MenuItem.Icon><TextBlock Style="{StaticResource MenuGlyph}" Text="&#xE946;" /></MenuItem.Icon>
+                            </MenuItem>
+                            <MenuItem Header="О разработчике" Click="About_Click">
+                                <MenuItem.Icon><TextBlock Style="{StaticResource MenuGlyph}" Text="&#xE77B;" /></MenuItem.Icon>
+                            </MenuItem>
+                            <MenuItem Header="Обновления" Click="Updates_Click">
+                                <MenuItem.Icon><TextBlock Style="{StaticResource MenuGlyph}" Text="&#xE895;" /></MenuItem.Icon>
+                            </MenuItem>
+                        </ContextMenu>
+                    </Button.ContextMenu>
+                </Button>
+                <TextBlock DockPanel.Dock="Right" x:Name="VersionText" Foreground="{StaticResource B.TextMuted}" VerticalAlignment="Center" FontSize="13.5" />
+            </DockPanel>
+        </Border>
+
+        <!-- ===== Рабочая область ===== -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Левая панель разделов -->
+            <Border x:Name="Sidebar" Width="284" Background="{StaticResource B.Sidebar}" ClipToBounds="True">
+                <Grid Width="284" HorizontalAlignment="Left">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="РАЗДЕЛЫ" Margin="24,20,0,10" FontSize="12.5" FontWeight="SemiBold"
+                               Foreground="{StaticResource B.TextMuted}" />
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                        <StackPanel x:Name="NavPanel" />
+                    </ScrollViewer>
+
+                    <!-- Инструменты для работы с ПК (скрываются вместе с панелью) -->
+                    <Border Grid.Row="2" Margin="12,8,12,14" BorderBrush="{StaticResource B.Border}" BorderThickness="1"
+                            CornerRadius="8" Padding="0,6,0,6" Background="{StaticResource B.ToolsBox}">
+                        <StackPanel>
+                            <TextBlock Text="ИНСТРУМЕНТЫ" Margin="14,4,0,6" FontSize="12" FontWeight="SemiBold"
+                                       Foreground="{StaticResource B.TextMuted}" />
+                            <StackPanel x:Name="ToolsPanel" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- Полоса со стрелкой скрытия/показа панели -->
+            <Border Grid.Column="1" Width="18" Background="{StaticResource B.Sidebar}"
+                    BorderBrush="{StaticResource B.Border}" BorderThickness="0,0,1,0">
+                <Button x:Name="ToggleButton" Style="{StaticResource IconButton}" Width="18" Height="64"
+                        VerticalAlignment="Center" FontSize="10" Content="&#xE76B;" ToolTip="Скрыть панель разделов"
+                        Click="ToggleSidebar_Click" />
+            </Border>
+
+            <!-- Основное окно выбранной утилиты -->
+            <ContentControl x:Name="ContentHost" Grid.Column="2" Focusable="False" />
+        </Grid>
+
+        <!-- ===== Строка состояния ===== -->
+        <Border Grid.Row="2" Background="{StaticResource B.StatusBar}" BorderBrush="{StaticResource B.Border}" BorderThickness="0,1,0,0">
+            <DockPanel Margin="14,0">
+                <TextBlock x:Name="AdminText" DockPanel.Dock="Right" FontSize="13" VerticalAlignment="Center" />
+                <TextBlock x:Name="StatusText" FontSize="13" Foreground="{StaticResource B.TextMuted}" VerticalAlignment="Center"
+                           TextTrimming="CharacterEllipsis" />
+            </DockPanel>
+        </Border>
+
+        <c:OperationOverlay x:Name="OverlayControl" Grid.RowSpan="3" />
+    </Grid>
+</Window>

@@ -1,0 +1,62 @@
+<UserControl x:Class="FullUtilities.Modules.Antivirus.Pages.QuarantinePage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="24,14,16,14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel>
+            <TextBlock Text="Карантин" FontSize="24" FontWeight="SemiBold" Foreground="{StaticResource B.Text}" />
+            <TextBlock Foreground="{StaticResource B.TextDim}" Margin="0,4,0,16" TextWrapping="Wrap"
+                       Text="Файлы в карантине хранятся в зашифрованном виде и не могут запуститься. Щёлкните правой кнопкой мыши по файлу, чтобы вернуть его на место или удалить с ПК." />
+        </StackPanel>
+
+        <ListBox x:Name="List" Grid.Row="1" Style="{StaticResource RowList}" ItemContainerStyle="{StaticResource RowItem}"
+                 PreviewMouseRightButtonDown="List_PreviewMouseRightButtonDown" ContextMenuOpening="List_ContextMenuOpening">
+            <ListBox.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Header="Убрать из карантина (восстановить)" Click="Restore_Click">
+                        <MenuItem.Icon><TextBlock Style="{StaticResource MenuGlyph}" Text="&#xE777;" /></MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem Header="Удалить с ПК" Click="Delete_Click" Foreground="{StaticResource B.DangerHover}">
+                        <MenuItem.Icon><TextBlock Style="{StaticResource MenuGlyph}" Text="&#xE74D;" /></MenuItem.Icon>
+                    </MenuItem>
+                </ContextMenu>
+            </ListBox.ContextMenu>
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="&#xE72E;" FontFamily="{StaticResource F.Icons}" FontSize="20" Foreground="{StaticResource B.MatchBorder}"
+                                   VerticalAlignment="Center" Margin="2,0,16,0" />
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="{Binding FileName}" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource B.Text}" TextTrimming="CharacterEllipsis" />
+                            <TextBlock FontSize="13.5" Foreground="{StaticResource B.TextDim}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis">
+                                <Run Text="{Binding ThreatName, Mode=OneWay}" /><Run Text="  ·  " /><Run Text="{Binding TypeName, Mode=OneWay}" />
+                            </TextBlock>
+                            <TextBlock Text="{Binding OriginalPath}" FontSize="13.5" Foreground="{StaticResource B.TextMuted}" Margin="0,2,0,0" TextWrapping="Wrap" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="16,0,0,0">
+                            <TextBlock Text="{Binding DateText}" HorizontalAlignment="Right" Foreground="{StaticResource B.TextDim}" />
+                            <TextBlock Text="{Binding SizeText}" HorizontalAlignment="Right" Foreground="{StaticResource B.TextMuted}" FontSize="13.5" />
+                        </StackPanel>
+                    </Grid>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <StackPanel x:Name="EmptyState" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed">
+            <TextBlock Text="&#xE72E;" FontFamily="{StaticResource F.Icons}" FontSize="36" Foreground="{StaticResource B.TextMuted}" HorizontalAlignment="Center" />
+            <TextBlock Text="Карантин пуст" Foreground="{StaticResource B.TextDim}" Margin="0,10,0,0" HorizontalAlignment="Center" />
+        </StackPanel>
+
+        <TextBlock x:Name="CountText" Grid.Row="2" Margin="0,12,0,0" Foreground="{StaticResource B.TextMuted}" />
+    </Grid>
+</UserControl>

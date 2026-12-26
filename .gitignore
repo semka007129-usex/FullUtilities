@@ -1,0 +1,16 @@
+[Bb]in/
+[Oo]bj/
+/App/
+/build/
+/installer/Output/
+*.exe
+*.zip
+*.lnk
+*.user
+*.log
+.vs/
+.omc/
+__pycache__/
+.env*
+*.pfx
+*.key

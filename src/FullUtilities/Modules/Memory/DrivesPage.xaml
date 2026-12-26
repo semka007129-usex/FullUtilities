@@ -1,0 +1,68 @@
+<UserControl x:Class="FullUtilities.Modules.Memory.DrivesPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="clr-namespace:FullUtilities.UI">
+    <UserControl.Resources>
+        <ui:BrushKeyConverter x:Key="BrushKey" />
+    </UserControl.Resources>
+    <Grid Margin="24,20,16,14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel>
+            <TextBlock Text="Использование памяти" FontSize="24" FontWeight="SemiBold" Foreground="{StaticResource B.Text}" />
+            <TextBlock Foreground="{StaticResource B.TextDim}" Margin="0,4,0,0" TextWrapping="Wrap"
+                       Text="Диски компьютера, включая подключённые флешки и внешние диски. Нажмите на диск, чтобы увидеть, какие папки и файлы занимают больше всего места. После подключения нового диска нажмите F5 (Управление → Обновить)." />
+        </StackPanel>
+
+        <Grid Grid.Row="1" Margin="13,18,29,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="44" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="260" />
+                <ColumnDefinition Width="200" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="1" Text="ДИСК" FontSize="13.5" Foreground="{StaticResource B.TextMuted}" />
+            <TextBlock Grid.Column="2" Text="ЗАПОЛНЕННОСТЬ" FontSize="13.5" Foreground="{StaticResource B.TextMuted}" Margin="16,0,0,0" />
+            <TextBlock Grid.Column="3" Text="ЗАНЯТО / ВСЕГО" FontSize="13.5" Foreground="{StaticResource B.TextMuted}" HorizontalAlignment="Right" />
+        </Grid>
+
+        <ListBox x:Name="List" Grid.Row="2" Style="{StaticResource RowList}" ItemContainerStyle="{StaticResource RowItem}"
+                 SelectionMode="Single" PreviewMouseLeftButtonUp="List_PreviewMouseLeftButtonUp">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Grid Height="48">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="44" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="260" />
+                            <ColumnDefinition Width="200" />
+                        </Grid.ColumnDefinitions>
+                        <Image Source="{Binding Icon}" Width="32" Height="32" HorizontalAlignment="Left" VerticalAlignment="Center"
+                               RenderOptions.BitmapScalingMode="HighQuality" />
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding Title}" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource B.Text}" TextTrimming="CharacterEllipsis" />
+                            <TextBlock Text="{Binding Subtitle}" FontSize="13.5" Foreground="{StaticResource B.TextMuted}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="16,0,0,0">
+                            <Grid Height="8">
+                                <Border CornerRadius="4" Background="{StaticResource B.BarTrack}" />
+                                <Border CornerRadius="4" HorizontalAlignment="Left" Width="{Binding BarWidth}"
+                                        Background="{Binding BarBrushKey, Converter={StaticResource BrushKey}}" />
+                            </Grid>
+                            <TextBlock Text="{Binding FreeText}" FontSize="13" Foreground="{StaticResource B.TextMuted}" Margin="0,5,0,0" />
+                        </StackPanel>
+                        <TextBlock Grid.Column="3" Text="{Binding SizeText}" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                   FontSize="14.5" Foreground="{StaticResource B.TextDim}" />
+                    </Grid>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <TextBlock x:Name="CountText" Grid.Row="3" Margin="0,12,0,0" Foreground="{StaticResource B.TextMuted}" />
+    </Grid>
+</UserControl>

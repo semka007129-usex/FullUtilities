@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <!-- WinForms нужен только для значка в трее и уведомлений (NotifyIcon) -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>FullUtilities</RootNamespace>
+    <AssemblyName>FullUtilities</AssemblyName>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Product>FullUtilities</Product>
+    <AssemblyTitle>FullUtilities</AssemblyTitle>
+    <Description>FullUtilities — диагностика и обслуживание Windows</Description>
+    <Version>3.0.0</Version>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <Company>mrsemkaz</Company>
+    <Copyright>© 2026 FullUtilities</Copyright>
+    <SatelliteResourceLanguages>ru</SatelliteResourceLanguages>
+    <!-- Не встраивать локальные пути к исходникам в программу -->
+    <Deterministic>true</Deterministic>
+    <PathMap>$(MSBuildProjectDirectory)=FullUtilities</PathMap>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Не подключаем WinForms глобально, чтобы не было конфликтов имён с WPF -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\app.png" />
+    <Resource Include="Assets\app.ico" />
+    <Resource Include="Assets\Fonts\*.ttf" />
+    <Resource Include="Assets\Fonts\OFL.txt" />
+    <InternalsVisibleTo Include="DiagnosticsChecks" />
+    <PackageReference Include="LibreHardwareMonitorLib" Version="[0.9.6]" />
+    <EmbeddedResource Include="Assets\SensorNotices.txt" LogicalName="FullUtilities.SensorNotices" />
+  </ItemGroup>
+
+</Project>
